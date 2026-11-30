@@ -1,0 +1,45 @@
+{
+  "name": "claude-settings-switcher",
+  "displayName": "Claude Settings Switcher",
+  "description": "Switch ~/.claude/settings.json between profiles from the status bar",
+  "publisher": "ojuuji",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ojuuji/claude-settings-switcher"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["workspace"],
+  "contributes": {
+    "commands": [
+      { "command": "claudeSwitcher.pick", "title": "Claude: Switch settings.json" }
+    ],
+    "configuration": {
+      "properties": {
+        "claudeSwitcher.profilesDir": {
+          "type": "string",
+          "default": "~/.claude-profiles",
+          "description": "Folder with profile *.json files. Name = their _profile field, or the file name"
+        },
+        "claudeSwitcher.field": {
+          "type": "string",
+          "default": "_profile",
+          "description": "Key written into ~/.claude/settings.json to mark the active profile"
+        },
+        "claudeSwitcher.saveBackOnSwitch": {
+          "type": "boolean",
+          "default": true,
+          "description": "Before switching, copy the live settings.json (with Claude's edits) back to the active profile's file"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --no-dependencies",
+    "preversion": "npm run package"
+  }
+}
